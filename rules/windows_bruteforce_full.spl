@@ -1,0 +1,5 @@
+source="WinEventLog:Security" EventCode=4625
+| sort 0 IpAddress _time
+| streamstats time_window=5m count as event_count by IpAddress
+| where event_count > 5
+| table _time IpAddress event_count

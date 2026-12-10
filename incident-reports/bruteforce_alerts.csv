@@ -1,0 +1,2 @@
+Detection,SourceIP,FailedAttempts,DetectionTime,Severity
+Possible Brute Force,192.0.2.10,6,2026-12-07 10:04:30,High
