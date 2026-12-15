@@ -9,7 +9,7 @@ date: 2026-12-05
 correlation:
     type: event_count
     rules:
-        - failed_logon
+        - 7e4b1c2a-9f63-4d81-a5b2-6c8e0f3a9127
     group-by:
         - IpAddress
     timespan: 5m
@@ -19,5 +19,4 @@ correlation:
 level: high
 
 tags:
-    - attack.credential_access
     - attack.t1110

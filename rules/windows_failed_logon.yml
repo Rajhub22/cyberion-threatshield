@@ -23,5 +23,4 @@ falsepositives:
 level: medium
 
 tags:
-    - attack.credential_access
-    - attack.t1110
+     - attack.t1110

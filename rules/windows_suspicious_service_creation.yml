@@ -1,0 +1,21 @@
+
+title: Suspicious Windows Service Creation
+id: 7c2a9e51-3d6b-4f80-a125-9e8d7c2b6143
+status: experimental
+description: Detects Windows service installation events that may indicate persistence through a new service.
+author: Cyberion ThreatShield
+date: 2026/12/11
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+tags:
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 7045
+    condition: selection
+falsepositives:
+    - Legitimate software installation or authorized service deployment
+level: medium

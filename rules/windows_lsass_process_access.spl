@@ -1,0 +1,1 @@
+EventCode=10 TargetImage="*\\lsass.exe" SourceImage="*\\rundll32.exe" CallTrace="*comsvcs.dll*"

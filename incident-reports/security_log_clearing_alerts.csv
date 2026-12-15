@@ -1,0 +1,2 @@
+Time,Hostname,Account,EventID,Channel,Detection
+2020-10-18 07:49:39.776,WORKSTATION5,wardog,1102,Security,Windows Security Log Cleared

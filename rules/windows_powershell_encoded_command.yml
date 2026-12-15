@@ -1,0 +1,24 @@
+
+title: Suspicious PowerShell Encoded Command
+id: 2a7c9e41-6d3b-4f82-a105-8c9d7e2f6140
+status: experimental
+description: Detects PowerShell processes launched with encoded command arguments.
+author: Cyberion ThreatShield
+date: 2026/12/11
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+tags:
+    - attack.t1059.001
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains:
+            - '-enc'
+            - '-encodedcommand'
+    condition: selection
+falsepositives:
+    - Authorized administrators using encoded PowerShell commands
+level: medium

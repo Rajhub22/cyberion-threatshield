@@ -1,0 +1,23 @@
+
+title: Windows Remote Desktop Successful Logon
+id: 3a6c9e12-7f4b-4d85-a201-6e9c2b7f5310
+status: experimental
+description: Detects successful Windows Remote Desktop logons for investigation of possible remote access abuse.
+author: Cyberion ThreatShield
+date: 2026/12/12
+references:
+    - https://attack.mitre.org/techniques/T1021/001/
+tags:
+    - attack.t1021.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4624
+        LogonType: 10
+    condition: selection
+falsepositives:
+    - Authorized administrators using Remote Desktop
+    - Approved remote support sessions
+level: medium

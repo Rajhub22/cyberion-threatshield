@@ -1,0 +1,22 @@
+
+title: Windows Local Account Creation
+id: 9e4c2a73-5f8b-4d10-a316-2a7f9c8e6345
+status: experimental
+description: Detects creation of a local Windows user account, which may indicate unauthorized account persistence.
+author: Cyberion ThreatShield
+date: 2026/12/12
+references:
+    - https://attack.mitre.org/techniques/T1136/001/
+tags:
+    - attack.t1136.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+falsepositives:
+    - Authorized user provisioning by administrators
+    - Software or scripts creating service accounts
+level: medium

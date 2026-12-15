@@ -1,0 +1,24 @@
+
+title: Windows Local Group Membership Changed
+id: 1f5a8c32-6d9e-4b70-a214-3c8e7d9f5261
+status: experimental
+description: Detects changes to local security group membership that may indicate privilege escalation or unauthorized access.
+author: Cyberion ThreatShield
+date: 2026/12/12
+references:
+    - https://attack.mitre.org/techniques/T1098/007/
+tags:
+    - attack.t1098.007
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID:
+            - 4732
+            - 4733
+    condition: selection
+falsepositives:
+    - Authorized user or administrator group maintenance
+    - Approved software installation or configuration
+level: medium

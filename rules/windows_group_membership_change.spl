@@ -1,0 +1,1 @@
+source="WinEventLog:Security" (EventCode IN (4732, 4733))
