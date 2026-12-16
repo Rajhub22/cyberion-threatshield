@@ -1,0 +1,21 @@
+﻿
+title: Windows Firewall Service Stopped
+id: 9a1b2c3d-4e5f-6789-abcd-000000000018
+status: experimental
+description: Detects Windows Firewall service stopped events.
+references:
+    - https://attack.mitre.org/techniques/T1686/003/
+tags:
+    - attack.defense-impairment
+    - attack.t1686.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        EventID: 5025
+    condition: selection
+falsepositives:
+    - Authorized firewall maintenance
+level: high
+

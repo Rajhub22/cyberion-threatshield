@@ -1,0 +1,22 @@
+﻿
+title: Windows Whoami Execution
+id: 9a1b2c3d-4e5f-6789-abcd-000000000026
+status: experimental
+description: Detects execution of whoami.exe, which can be used to identify the current user and security context.
+references:
+    - https://attack.mitre.org/techniques/T1033/
+tags:
+    - attack.discovery
+    - attack.t1033
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 4688
+        NewProcessName|endswith: '\whoami.exe'
+    condition: selection
+falsepositives:
+    - Legitimate user and administrator troubleshooting
+level: low
+

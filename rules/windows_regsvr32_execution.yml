@@ -1,0 +1,23 @@
+﻿
+title: Windows Regsvr32 Execution
+id: 9a1b2c3d-4e5f-6789-abcd-000000000024
+status: experimental
+description: Detects execution of regsvr32.exe, which can be abused to execute or proxy malicious code.
+references:
+    - https://attack.mitre.org/techniques/T1218/010/
+tags:
+    - attack.stealth
+    - attack.t1218.010
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 4688
+        NewProcessName|endswith: '\regsvr32.exe'
+    condition: selection
+falsepositives:
+    - Legitimate DLL registration
+level: medium
+
+

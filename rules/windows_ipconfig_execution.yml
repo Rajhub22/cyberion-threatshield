@@ -1,0 +1,22 @@
+﻿
+title: Windows IPConfig Execution
+id: 9a1b2c3d-4e5f-6789-abcd-000000000027
+status: experimental
+description: Detects execution of ipconfig.exe, which can reveal network configuration details.
+references:
+    - https://attack.mitre.org/techniques/T1016/
+tags:
+    - attack.discovery
+    - attack.t1016
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 4688
+        NewProcessName|endswith: '\ipconfig.exe'
+    condition: selection
+falsepositives:
+    - Legitimate network troubleshooting
+level: low
+

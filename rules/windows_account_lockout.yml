@@ -1,0 +1,19 @@
+﻿
+title: Windows Account Lockout
+id: 9a1b2c3d-4e5f-6789-abcd-000000000015
+status: experimental
+description: Detects Windows user account lockout events.
+references:
+    - https://attack.mitre.org/techniques/T1110/
+tags:
+    - attack.t1110
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4740
+    condition: selection
+falsepositives:
+    - Expected account lockouts
+level: medium

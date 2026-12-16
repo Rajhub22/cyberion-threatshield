@@ -1,0 +1,22 @@
+﻿
+title: Windows WMI Execution
+id: 9a1b2c3d-4e5f-6789-abcd-000000000021
+status: experimental
+description: Detects process creation events involving WMI command-line execution.
+references:
+    - https://attack.mitre.org/techniques/T1047/
+tags:
+    - attack.execution
+    - attack.t1047
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 4688
+        NewProcessName|endswith: '\wmic.exe'
+    condition: selection
+falsepositives:
+    - Authorized system administration
+level: medium
+

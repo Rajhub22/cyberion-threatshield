@@ -1,0 +1,23 @@
+﻿
+title: Windows MSHTA Execution
+id: 9a1b2c3d-4e5f-6789-abcd-000000000023
+status: experimental
+description: Detects execution of mshta.exe, which can be abused to execute malicious HTML applications and scripts.
+references:
+    - https://attack.mitre.org/techniques/T1218/005/
+tags:
+    - attack.stealth
+    - attack.t1218.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 4688
+        NewProcessName|endswith: '\mshta.exe'
+    condition: selection
+falsepositives:
+    - Authorized application and script execution
+level: medium
+
+

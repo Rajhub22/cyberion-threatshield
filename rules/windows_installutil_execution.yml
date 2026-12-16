@@ -1,0 +1,23 @@
+﻿
+title: Windows InstallUtil Execution
+id: 9a1b2c3d-4e5f-6789-abcd-000000000025
+status: experimental
+description: Detects execution of InstallUtil.exe, which can be abused to proxy execution of code.
+references:
+    - https://attack.mitre.org/techniques/T1218/004/
+tags:
+    - attack.stealth
+    - attack.t1218.004
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 4688
+        NewProcessName|endswith: '\InstallUtil.exe'
+    condition: selection
+falsepositives:
+    - Legitimate .NET application installation
+level: medium
+
+

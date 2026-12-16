@@ -1,0 +1,19 @@
+﻿
+title: Windows User Account Enabled
+id: 9a1b2c3d-4e5f-6789-abcd-000000000016
+status: experimental
+description: Detects when a previously disabled Windows account is enabled.
+references:
+    - https://attack.mitre.org/techniques/T1098/
+tags:
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4722
+    condition: selection
+falsepositives:
+    - Authorized account administration
+level: medium

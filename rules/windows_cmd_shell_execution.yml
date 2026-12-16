@@ -1,0 +1,23 @@
+﻿
+title: Windows Command Shell Execution
+id: 9a1b2c3d-4e5f-6789-abcd-000000000020
+status: experimental
+description: Detects Windows command shell execution through process creation events.
+references:
+    - https://attack.mitre.org/techniques/T1059/003/
+tags:
+    - attack.execution
+    - attack.t1059.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        EventID: 4688
+        NewProcessName|endswith: '\cmd.exe'
+    condition: selection
+falsepositives:
+    - Authorized command prompt usage
+    - Administrative scripts
+level: low
+

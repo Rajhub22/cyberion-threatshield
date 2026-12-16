@@ -1,0 +1,21 @@
+﻿
+title: Windows Defender Protection Disabled
+id: 9a1b2c3d-4e5f-6789-abcd-000000000017
+status: experimental
+description: Detects Windows Defender protection being disabled.
+references:
+    - https://attack.mitre.org/techniques/T1685/
+tags:
+    - attack.defense-impairment
+    - attack.t1685
+logsource:
+    product: windows
+    service: windefend
+detection:
+    selection:
+        EventID: 5001
+    condition: selection
+falsepositives:
+    - Authorized security configuration changes
+level: high
+

@@ -1,0 +1,1 @@
+﻿source="WinEventLog:Microsoft-Windows-Windows Defender/Operational" EventCode=5001
