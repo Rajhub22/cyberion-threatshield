@@ -12,3 +12,7 @@ detection:
 falsepositives:
     - Expected administrative logons
 level: medium
+
+tags:
+    - attack.t1078
+
